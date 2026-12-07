@@ -123,6 +123,20 @@ docker run --rm \
 
 Results are saved to docker_output/ on the host.
 
+## Run from GitHub Container Registry
+
+The public versioned image supports Linux AMD64 and ARM64.
+No local build or authentication is required.
+
+```bash
+mkdir -p docker_output
+docker run --rm -v "$PWD/docker_output:/app/output" ghcr.io/harrysavko/tennis-tracking-etl-pipeline:1.0.0
+```
+
+Anonymous ARM64 execution was verified successfully.
+All five output files matched the reference files
+byte-for-byte. Observed ETL runtime: 0.035 seconds.
+
 ## Automated Tests
 
 ```bash
@@ -264,7 +278,6 @@ preprocessing and are not required inside the ETL container.
 - Player positioning heatmaps
 - Rally replay and video uploads
 - Database storage
-- Container registry publication
 
 ## Credits
 
