@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+    <path d="M0 0 L8 4 L0 8 Z" fill="#426475"/>
+  </marker>
+</defs>
+<style>
+  text {font-family:Arial,sans-serif;fill:#183644;font-size:15px}
+  .heading {font-size:22px;font-weight:bold}
+  .section {font-size:13px;font-weight:bold;fill:#426475}
+  .panel {fill:white;stroke:#b4c6cc;stroke-width:1.5}
+  .arrow {stroke:#426475;stroke-width:2;fill:none;marker-end:url(#arrow)}
+</style>
+<rect width="1200" height="680" rx="16" fill="#f3f7f8"/>
+<rect width="1200" height="88" fill="#143747"/>
+<text x="36" y="40" style="fill:white;font-size:32px;font-weight:bold">CourtVision</text>
+<text x="36" y="66" style="fill:#c5e2ec">Tennis tracking analytics | Containerized ETL architecture</text>
+
+<text x="36" y="115" class="section">01 / REPRODUCIBLE INPUT — OUTSIDE DOCKER</text>
+<rect x="36" y="130" width="350" height="100" rx="10" class="panel"/>
+<text x="54" y="158" class="heading">Synthetic data generator</text>
+<text x="54" y="184">scripts/generate_sample.py</text>
+<text x="54" y="207">214 frames | 30 FPS | Two players</text>
+<path d="M386 180 H520" class="arrow"/>
+<text x="427" y="169">JSON</text>
+
+<rect x="520" y="130" width="644" height="100" rx="10" class="panel"/>
+<text x="540" y="158" class="heading">Fixed input: public_sample/</text>
+<text x="540" y="184">sample_tracking.json | court_calibration.json</text>
+<text x="540" y="207">shot_events.json | Ground truth reserved for evaluation</text>
+
+<rect x="36" y="280" width="1128" height="245" rx="14" fill="#e6f1ef" stroke="#388774" stroke-width="2" stroke-dasharray="8 5"/>
+<path d="M840 230 V253 H18 V420 H54" class="arrow"/>
+<text x="400" y="246">JSON copied into image at build time</text>
+<text x="54" y="310" class="heading">Docker container — courtvision:1.0</text>
+<text x="735" y="309">Python | pandas | NumPy | OpenCV</text>
+
+<rect x="54" y="335" width="300" height="147" rx="9" class="panel"/>
+<text x="70" y="362" class="heading">Extract</text>
+<text x="70" y="389">src/extract.py + pipeline.py</text>
+<text x="70" y="412">Read three JSON inputs</text>
+<text x="70" y="435">Validate metadata and FPS</text>
+<text x="70" y="458">Verify frame counts</text>
+
+<path d="M354 420 H423" class="arrow"/>
+<text x="363" y="400" style="font-size:12px">Records</text>
+
+<rect x="423" y="335" width="354" height="147" rx="9" class="panel"/>
+<text x="439" y="362" class="heading">Transform</text>
+<text x="439" y="389">src/transform.py</text>
+<text x="439" y="412">Validate boxes; reject outliers</text>
+<text x="439" y="435">Interpolate, project and smooth</text>
+<text x="439" y="458">Calculate movement and shot metrics</text>
+
+<path d="M777 420 H846" class="arrow"/>
+<text x="789" y="400" style="font-size:12px">Tables</text>
+
+<rect x="846" y="335" width="300" height="147" rx="9" class="panel"/>
+<text x="862" y="362" class="heading">Load</text>
+<text x="862" y="389">src/load.py</text>
+<text x="862" y="412">Write four CSV datasets</text>
+<text x="862" y="435">Write data quality JSON</text>
+<text x="862" y="458">Save to /app/output</text>
+
+<text x="54" y="510">Orchestration: src/pipeline.py | Separate pytest command: 8 automated tests</text>
+
+<text x="36" y="550" class="section">03 / PERSISTENT STORAGE — HOST MACHINE</text>
+<rect x="36" y="566" width="1128" height="90" rx="10" class="panel"/>
+<path d="M996 482 V566" class="arrow"/>
+<text x="1008" y="547" style="font-size:12px">CSV + JSON</text>
+<text x="1008" y="561" style="font-size:12px">Bind mount</text>
+<text x="54" y="594" class="heading">docker_output/</text>
+<text x="54" y="619">Files persist after container removal.</text>
+<text x="54" y="640">Reference: public_expected_output/</text>
+<text x="440" y="594">ball_tracking.csv</text>
+<text x="440" y="619">player_tracking.csv</text>
+<text x="440" y="640">shot_statistics.csv</text>
+<text x="820" y="594">player_summary.csv</text>
+<text x="820" y="619">data_quality.json</text>
+</svg>

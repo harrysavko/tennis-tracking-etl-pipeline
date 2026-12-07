@@ -9,3 +9,9 @@ __pycache__/
 .DS_Store
 .env
 docker_output/
+
+# Exclude original tracking data
+data/
+expected_output/
+public_expected_output/
+.env.*

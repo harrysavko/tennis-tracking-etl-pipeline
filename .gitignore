@@ -17,3 +17,7 @@ docker_output/
 .env
 .env.*
 !.env.example
+
+# Original tennis tracking data (local only)
+/data/
+/expected_output/

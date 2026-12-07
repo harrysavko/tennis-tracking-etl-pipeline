@@ -10,7 +10,7 @@ COPY requirements-etl.txt .
 RUN pip install --no-cache-dir -r requirements-etl.txt
 
 COPY src/ ./src/
-COPY data/ ./data/
+COPY public_sample/ ./public_sample/
 COPY tests/ ./tests/
 
 RUN mkdir -p /app/output

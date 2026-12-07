@@ -20,7 +20,7 @@ from src.transform import (
 from src.load import load_results
 
 
-def run_pipeline(data_dir="data", output_dir="output"):
+def run_pipeline(data_dir="public_sample", output_dir="output"):
     """Execute the complete CourtVision ETL pipeline."""
 
     start_time = time.perf_counter()
@@ -87,7 +87,7 @@ if __name__ == "__main__":
         description="CourtVision ETL Pipeline"
     )
 
-    parser.add_argument("--data-dir", default="data")
+    parser.add_argument("--data-dir", default="public_sample")
     parser.add_argument("--output-dir", default="output")
 
     args = parser.parse_args()

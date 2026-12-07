@@ -18,7 +18,7 @@ from src.pipeline import run_pipeline
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+DATA = ROOT / "public_sample"
 
 
 # TEST 1: Extraction
@@ -27,7 +27,7 @@ def test_extract_tracking_data():
         DATA / "sample_tracking.json"
     )
 
-    assert data["match_id"] == "sample_match_001"
+    assert data["match_id"] == "synthetic_match_001"
     assert data["total_frames"] == 214
     assert data["fps"] == 30.0
     assert len(data["ball_detections"]) == 214
@@ -146,8 +146,8 @@ def test_complete_pipeline(tmp_path):
     assert len(shots) == 5
     assert len(summary) == 2
 
-    assert quality["original_ball_detections"] == 96
-    assert quality["interpolated_frames"] == 45
-    assert quality["usable_ball_frames"] == 141
-    assert quality["missing_ball_frames"] == 73
+    assert quality["original_ball_detections"] == 202
+    assert quality["interpolated_frames"] == 3
+    assert quality["usable_ball_frames"] == 204
+    assert quality["missing_ball_frames"] == 10
     
