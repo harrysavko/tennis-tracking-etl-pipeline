@@ -298,3 +298,19 @@ Original CourtVision code is licensed under the MIT License.
 
 Third-party computer vision code, pretrained model weights,
 and source footage remain subject to their respective licenses.
+
+## AWS Cloud Execution Verification
+
+The published GHCR image (v1.0.0) was successfully executed on
+an AWS EC2 t3.micro instance running Amazon Linux 2023.
+
+- Native architecture: Linux AMD64 (x86_64).
+- Docker Engine: 25.0.18.
+- Network-disabled container execution.
+- 214 frames processed and 649 CSV records written.
+- ETL runtime: 0.135 seconds.
+- All five output files persisted after container removal.
+- All five outputs matched the repository references byte-for-byte.
+- Successful runtime verification on both ARM64 and AMD64.
+
+[Cloud execution evidence](docs/cloud-execution.log)

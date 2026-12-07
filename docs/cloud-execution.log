@@ -1,0 +1,37 @@
+AWS EC2 Cloud Execution
+Mon Dec  7 19:14:12 UTC 2026
+x86_64
+linux/amd64 ["ghcr.io/harrysavko/tennis-tracking-etl-pipeline@sha256:c7c20478a57f79d670ad53a3b160cbbda0b67c09abe14979e99f0604496e35ef"]
+Starting CourtVision ETL pipeline
+
+[1/3] Extracting data...
+Extracted 214 frames
+
+[2/3] Transforming data...
+
+[3/3] Loading results...
+Saved 214 records to output/ball_tracking.csv
+Saved 428 records to output/player_tracking.csv
+Saved 5 records to output/shot_statistics.csv
+Saved 2 records to output/player_summary.csv
+Saved data quality metrics to output/data_quality.json
+
+Pipeline completed successfully!
+Frames processed: 214
+Player records: 428
+Candidate shots: 5
+Ball coverage: 95.33%
+Elapsed time: 0.135 seconds
+Persisted output files:
+total 116K
+-rw-r--r--. 1 root root 20K Dec  7 19:14 ball_tracking.csv
+-rw-r--r--. 1 root root 491 Dec  7 19:14 data_quality.json
+-rw-r--r--. 1 root root 241 Dec  7 19:14 player_summary.csv
+-rw-r--r--. 1 root root 81K Dec  7 19:14 player_tracking.csv
+-rw-r--r--. 1 root root 629 Dec  7 19:14 shot_statistics.csv
+fe3c1739ed1f7f25f39946399e82b38fb298fe00b2e57a647e7c5de1e67ec473  ./cloud-evidence/output/ball_tracking.csv
+0597053d97048fab93747ad49a46fcb4bd444b2c045682e8ac0ae85973ddafb7  ./cloud-evidence/output/data_quality.json
+fc86d63132b9a09dd56b6d2a502e50a4b42a1fc798985c4ea03fa4a2a9e0bdc1  ./cloud-evidence/output/player_summary.csv
+737b28567eba3f578473676d5039055063c62478c2605f8e26d406c8435fbae4  ./cloud-evidence/output/player_tracking.csv
+665ac8e496e481956ce3441ca9970bb3de2c02225c41c2a07a9567deb2000b53  ./cloud-evidence/output/shot_statistics.csv
+Evidence directory: ./cloud-evidence
